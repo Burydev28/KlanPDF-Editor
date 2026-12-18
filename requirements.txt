@@ -1,0 +1,6 @@
+﻿pillow>=10.0.0
+reportlab>=4.0.0
+tkinterdnd2>=0.4.2
+pypdf>=5.0.0
+
+pymupdf>=1.24.0
