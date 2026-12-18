@@ -54,6 +54,50 @@ def get_icon_path() -> Optional[str]:
     path = os.path.join(base, "assets", "klanpdf_icon.ico")
     return path if os.path.isfile(path) else None
 
+
+def ensure_desktop_shortcut():
+    """Create a Desktop shortcut silently on the first run of the frozen .exe."""
+    # Only for the packaged app; in development sys.executable is python.exe.
+    if not getattr(sys, "frozen", False):
+        return
+
+    try:
+        appdata = os.environ.get("APPDATA") or os.path.join(
+            os.path.expanduser("~"), "AppData", "Roaming"
+        )
+        marker_dir = os.path.join(appdata, "KlanPDF Editor")
+        marker = os.path.join(marker_dir, "desktop_shortcut_created")
+        if os.path.isfile(marker):
+            return
+
+        exe = os.path.abspath(sys.executable)
+        env = os.environ.copy()
+        env["KLANPDF_EXE"] = exe
+        ps = r"""
+$s = (New-Object -ComObject WScript.Shell).CreateShortcut(
+    [Environment]::GetFolderPath('Desktop') + '\KlanPDF Editor.lnk')
+$s.TargetPath = $env:KLANPDF_EXE
+$s.WorkingDirectory = Split-Path $env:KLANPDF_EXE
+$s.IconLocation = $env:KLANPDF_EXE
+$s.Description = 'KlanPDF Editor - une imágenes y PDFs'
+$s.Save()
+"""
+        subprocess.run(
+            ["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps],
+            env=env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=15,
+            check=False,
+        )
+        os.makedirs(marker_dir, exist_ok=True)
+        with open(marker, "w", encoding="utf-8") as f:
+            f.write(exe)
+    except Exception:
+        # Never block the app if the shortcut cannot be created.
+        pass
+
+
 # GitHub-inspired palette (Primer)
 COLOR_BG = "#0d1117"
 COLOR_SURFACE = "#161b22"
@@ -2020,6 +2064,7 @@ def create_root():
 
 
 def main():
+    ensure_desktop_shortcut()
     root = create_root()
     # Estilo básico se configura dentro de la app
     app = ImageToPDFApp(root)

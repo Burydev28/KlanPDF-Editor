@@ -93,9 +93,8 @@ El ejecutable se generará en:
 ### Descarga y acceso directo
 
 1. Descarga `KlanPDFEditor.exe` desde la sección **Releases** de GitHub.
-2. Coloca `KlanPDFEditor.exe` y `crear_acceso_directo.bat` en la misma carpeta (por ejemplo, `Documentos\KlanPDF Editor`).
-3. Haz doble clic en **`crear_acceso_directo.bat`**.
-4. Se creará el acceso directo **KlanPDF Editor** en tu Escritorio.
+2. Ábrelo una vez: automáticamente se crea el acceso directo **KlanPDF Editor** en tu Escritorio (solo la primera vez y sin avisos).
+3. Si prefieres crearlo manualmente, usa `crear_acceso_directo.bat` (colócalo junto al `.exe` y haz doble clic).
 
 El `.exe` es portable: no necesita instalar Python. Si Windows muestra una advertencia de SmartScreen, pulsa **Más información → Ejecutar de todas formas** (el archivo está firmado solo por el autor del proyecto, no por Microsoft).
 
