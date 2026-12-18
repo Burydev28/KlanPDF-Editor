@@ -2,6 +2,16 @@
 
 KlanPDF Editor es una aplicación de escritorio para Windows que permite unir imágenes y archivos PDF en un solo documento PDF de forma rápida y sencilla.
 
+## Guía rápida para usuarios
+
+1. Descarga **`KlanPDFEditor.exe`** desde la [última Release](https://github.com/Burydev28/KlanPDF-Editor/releases/latest). No necesitas instalar Python ni nada más.
+2. Si Windows muestra SmartScreen, pulsa **Más información → Ejecutar de todas formas**.
+3. Ábrelo: la primera vez se crea solo el acceso directo **KlanPDF Editor** en tu Escritorio.
+4. Pulsa **Agregar archivos** (o arrastra imágenes/PDFs) y ordénalos con **Subir** / **Bajar**.
+5. Si quieres editar un PDF, selecciónalo y pulsa **Editar páginas PDF…** (reordenar, quitar, girar o detectar hojas en blanco). Guarda los cambios.
+6. Elige opcionalmente el tamaño de página, márgenes y **Reducir peso** (0% = sin reducir, 100% = máximo).
+7. Pulsa **Crear PDF**. Si configuraste una carpeta de salida, el PDF se guarda ahí; si no, te pedirá la ubicación.
+
 ## Descripción del proyecto
 
 Este proyecto fue creado para facilitar la tarea de combinar varias imágenes y/o PDFs en un único documento PDF sin usar servicios web. La aplicación ofrece una interfaz gráfica en español (modo oscuro estilo GitHub) donde el usuario puede cargar archivos, organizarlos, ajustar cómo se verán las imágenes en la página y generar el PDF final.
